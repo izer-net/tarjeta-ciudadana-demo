@@ -71,7 +71,9 @@ def main(update=False):
         if p.suffix in {".html", ".css", ".js", ".txt", ".srt", ".vtt", ".svg"}:
             text = data.decode("utf-8")
             assert not re.search(r"localhost|127\.0\.0\.1|DATABASE_URL|C:\\Users|/api/v1", text, re.I), "Referencia interna: " + name
-            assert not re.search(r"https?://|wss?://", text, re.I), "Referencia remota: " + name
+            # La URI del espacio de nombres SVG no realiza conexiones de red.
+            resource_text = text.replace('xmlns="http://www.w3.org/2000/svg"', '') if p.suffix == '.svg' else text
+            assert not re.search(r"https?://|wss?://", resource_text, re.I), "Referencia remota: " + name
         if p.suffix == ".html":
             doc = HTML()
             doc.feed(text)

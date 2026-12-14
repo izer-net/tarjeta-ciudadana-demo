@@ -2,23 +2,29 @@
 
 ## Condiciones
 
-Se reutiliza exclusivamente `izer-net/tarjeta-ciudadana-demo`. La autorización institucional de contenidos y logos está confirmada. El titular ha confirmado GitHub Free, que permite Pages desde repositorios públicos. **Falta autorizar expresamente que este repositorio y todo su historial sean públicos.** No cambiar de plan ni contratar servicios.
+Se reutiliza exclusivamente `izer-net/tarjeta-ciudadana-demo`, ahora público por autorización expresa del titular. La autorización institucional de contenidos y logos está confirmada. Pages está activado mediante GitHub Actions y HTTPS obligatorio. Se mantiene GitHub Free; no se ha contratado alojamiento, dominio ni ningún otro servicio.
 
-GitHub Pages y los runners estándar de Actions para repositorios públicos permiten esta solución sin contratar alojamiento adicional. El workflow utiliza Ubuntu estándar, no instala dependencias, no genera cachés y conserva su único artefacto durante un día. El portal ocupa aproximadamente 65,13 MiB, dentro del límite de 1 GiB de Pages. El tráfico está sujeto al límite flexible de 100 GB al mes. No se configura pago por exceso ni proveedores alternativos.
+GitHub Pages y los runners estándar de Actions para repositorios públicos permiten esta solución sin contratar alojamiento adicional. El workflow utiliza Ubuntu estándar, no instala dependencias, no genera cachés y conserva su único artefacto durante un día. El portal ocupa aproximadamente 66,32 MiB, dentro del límite de 1 GiB de Pages. El tráfico está sujeto al límite flexible de 100 GB al mes. No se configura pago por exceso ni proveedores alternativos.
 
 Fuentes oficiales: [disponibilidad de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [facturación de Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-## Primera publicación
+## Usar y compartir el portal
 
-1. Revisar la selección de `public/` y todo el historial antes de autorizar la visibilidad pública. No incluir informes de revisión, evidencias, configuraciones de la aplicación, credenciales, datos privados ni el ZIP de trabajo. Los documentos de mantenimiento de la raíz y el historial también se verán en GitHub si el repositorio se hace público.
-2. Obtener autorización explícita para cambiar la visibilidad. En **Settings → General → Danger Zone → Change repository visibility**, seleccionar público exclusivamente para este repositorio. No tocar el repositorio de la aplicación.
-3. En **Settings → Pages → Build and deployment → Source**, elegir **GitHub Actions**. Confirmar que no hay dominio personalizado ni publicación desde la raíz de una rama. Mantener HTTPS obligatorio cuando esté disponible.
-4. En **Actions → Publicar portal en GitHub Pages → Run workflow**, seleccionar `main` y marcar la confirmación institucional. Un push por sí solo no publica nada. No ejecutar desde una rama distinta: el job la rechaza.
-5. Esperar al resultado verde y abrir la URL devuelta por el paso de despliegue. El artefacto contiene exclusivamente `public/`, verificado contra una lista y SHA-256 antes de empaquetar. Ningún README, informe, script o configuración de mantenimiento entra en la web.
-6. Registrar la URL y el commit reales. La dirección prevista, todavía no publicada, es `https://izer-net.github.io/tarjeta-ciudadana-demo/`; comprobar el valor devuelto por Pages, posibles redirecciones y el acceso anónimo antes de distribuirlo.
-7. Solo con la URL real comprobada, generar el QR PNG/SVG y la ficha PDF de una página, comprobar que el QR decodifica esa dirección y probarlo desde un móvil.
+Abrir **[https://izer-net.github.io/tarjeta-ciudadana-demo/](https://izer-net.github.io/tarjeta-ciudadana-demo/)**. No requiere una cuenta de GitHub ni municipal. Elegir un vídeo y pulsar Reproducir; activar los subtítulos y usar los capítulos para saltar a una parte concreta. Los vídeos no tienen voz grabada. La sección de descargas conserva MP4, SRT/VTT y guiones PDF/HTML.
 
-No hay despliegue automático al subir cambios, programaciones, despliegues de pull requests, secretos propios ni autenticación municipal. Las acciones oficiales se fijan por SHA. `configure-pages` no habilita Pages automáticamente. La confirmación del formulario recuerda la revisión editorial; no sustituye la autorización institucional.
+Material preparado para la rueda de prensa:
+
+- [Tarjeta institucional con QR, PDF de una página](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/FICHA_PORTAL_QR.pdf).
+- [Lámina de cierre 16:9, PNG de 3840 × 2160 píxeles](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/CIERRE_PRENSA_16x9_4K.png). Descargar y abrir a pantalla completa en el equipo de proyección; no requiere Internet para mostrarse. El público necesita conexión para abrir el portal.
+- [QR PNG de alta resolución](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/QR_TARJETA_CIUDADANA.png) y [QR SVG vectorial](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/QR_TARJETA_CIUDADANA.svg).
+
+Mantener el margen blanco del QR y su proporción al maquetar o imprimir. Los cuatro QR han pasado decodificación independiente. No hay acortadores, servicios externos de QR, identificadores de seguimiento ni URL provisional.
+
+## Configuración de publicación
+
+**Settings → Pages → Source: GitHub Actions**. Dominio predeterminado github.io, sin dominio personalizado, con HTTPS obligatorio. El workflow se ejecuta únicamente a petición desde main: no hay publicación automática por push, programaciones ni despliegues de pull requests.
+
+El único artefacto es `public/`, verificado contra una lista y SHA-256 antes de empaquetar. README, instrucciones, inventarios, scripts y evidencias no se sirven desde Pages. Los documentos de mantenimiento versionados sí son visibles en el repositorio público; los informes internos permanecen fuera de Git. Las acciones oficiales se fijan por SHA, no usan credenciales propias y `configure-pages` no habilita Pages automáticamente.
 
 ## Comprobar la publicación
 
@@ -30,7 +36,7 @@ No hay despliegue automático al subir cambios, programaciones, despliegues de p
 - Escritorio y móvil, anchura de 320 px y orientaciones; complementar con un iPhone físico.
 - Todos los enlaces, miniaturas, capturas y documentos; sin solicitudes a sistemas municipales ni terceros por parte del portal.
 - Comprobar que `/README.md`, `/DESPLIEGUE.md`, `/SHA256_PUBLICACION.txt`, `/.github/workflows/pages.yml` y `/evidencias/` bajo la base del portal devuelven 404. Esto excluye el sitio web; en un repositorio público los archivos versionados de mantenimiento sí se consultan en GitHub.
-- Probar desde una red externa antes de entregar el enlace y QR. Los registros internos de comprobación se guardan fuera del contenido distribuido.
+- El acceso remoto se verifica por HTTPS sin sesión. Antes del acto, complementar con un móvil físico y la red de la sala. Los registros internos de comprobación se guardan fuera del contenido distribuido.
 
 ## Actualización sencilla
 

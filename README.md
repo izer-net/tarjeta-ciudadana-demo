@@ -2,7 +2,7 @@
 
 Portal estático de la prueba de concepto desarrollada en colaboración entre la Universidad Francisco de Vitoria y el Ayuntamiento de San Esteban de Gormaz. Presenta grabaciones reales con datos e ilustraciones ficticios. No representa incidencias reales ni acredita una validación en producción.
 
-La autorización institucional de los contenidos y logos está confirmada. La cuenta utiliza GitHub Free: Pages requiere un repositorio público. **El repositorio permanece privado y Pages desactivado hasta autorizar expresamente el cambio de visibilidad.**
+**Portal publicado: [izer-net.github.io/tarjeta-ciudadana-demo](https://izer-net.github.io/tarjeta-ciudadana-demo/).** Repositorio público y GitHub Pages mediante Actions, con HTTPS obligatorio. La autorización institucional de los contenidos y logos y la publicación del historial auditado están confirmadas. Se conserva GitHub Free, sin contratar servicios ni cambiar de plan.
 
 ## Contenidos conservados
 
@@ -16,13 +16,22 @@ Sin backend, bibliotecas remotas, publicidad, analítica ni cookies de seguimien
 
 ## Estructura
 
-- `public/`: único contenido del artefacto de Pages; 50 recursos, aproximadamente 65,13 MiB.
+- `public/`: único contenido del artefacto de Pages; 54 recursos, aproximadamente 66,32 MiB.
+- `public/difusion/`: QR PNG/SVG, tarjeta PDF de una página e imagen horizontal 4K para proyectar.
 - `.github/workflows/pages.yml`: publicación exclusivamente manual desde `main`.
 - `tools/verificar_publicacion.py`: selección explícita, huellas, rutas y enlaces; sin dependencias externas.
 - `INVENTARIO_PUBLICACION.csv` y `SHA256_PUBLICACION.txt`: lista de recursos aprobados.
 - [DESPLIEGUE.md](DESPLIEGUE.md): activación, comprobaciones, actualización y retirada.
 
-El workflow y los documentos de mantenimiento quedan fuera del sitio web. Si se autoriza hacer público el repositorio, también será consultable su historial; la exclusión del artefacto web no oculta los archivos de Git.
+El workflow y los documentos de mantenimiento quedan fuera del sitio web. El repositorio público permite consultar su historial auditado y esos documentos; los informes internos de revisión y las evidencias permanecen fuera de Git y de `public/`.
+
+## Material de difusión
+
+- [Tarjeta PDF con QR y enlace](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/FICHA_PORTAL_QR.pdf).
+- [Imagen de cierre 16:9, 3840 × 2160](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/CIERRE_PRENSA_16x9_4K.png).
+- [QR PNG](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/QR_TARJETA_CIUDADANA.png) y [QR SVG](https://izer-net.github.io/tarjeta-ciudadana-demo/difusion/QR_TARJETA_CIUDADANA.svg).
+
+Los cuatro códigos se han decodificado con un lector independiente y apuntan a la URL HTTPS comprobada. La lámina mantiene la identidad del portal y el escudo existente; la colaboración se identifica con los nombres de ambas instituciones.
 
 ## Revisar sin publicar
 
@@ -43,6 +52,6 @@ Los cuatro MP4 de las dos primeras duraciones son idénticos al paquete de orige
 
 El portal conserva la política de contenido en etiquetas HTML: recursos del mismo origen y `connect-src 'none'`. Pages no interpreta archivos `_headers`; se ha retirado esa configuración del proveedor anterior. No se precisan servidor, contenedores, variables de entorno ni dependencias de la aplicación.
 
-Las pruebas locales no acreditan HTTPS ni reproducción remota. Esas comprobaciones y la generación del QR definitivo y su ficha PDF se completarán tras publicar una revisión autorizada. La emulación móvil no sustituye Safari en un iPhone físico.
+La comprobación remota utiliza acceso anónimo por HTTPS, navegadores de escritorio y emulación móvil. Se revisan vídeos, subtítulos, capítulos, descargas y ausencia de conexiones a otros orígenes. La emulación móvil no sustituye Safari en un iPhone físico ni una prueba desde la red de la rueda de prensa.
 
 Este repositorio no concede una licencia nueva sobre los materiales institucionales.

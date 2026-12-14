@@ -1,70 +1,58 @@
-# Publicación, actualización y retirada
+# GitHub Pages: publicación, actualización y retirada
 
-## Estado y aprobación
+## Condiciones
 
-El portal está preparado para revisión. **No se ha hecho público.** El usuario solicitó confirmar expresamente los contenidos y los logos antes de cualquier publicación. Esa confirmación debe preceder a la conexión de una fuente que active despliegues automáticos.
+Se reutiliza exclusivamente `izer-net/tarjeta-ciudadana-demo`. La autorización institucional de contenidos y logos está confirmada. El titular ha confirmado GitHub Free, que permite Pages desde repositorios públicos. **Falta autorizar expresamente que este repositorio y todo su historial sean públicos.** No cambiar de plan ni contratar servicios.
 
-El repositorio independiente es `izer-net/tarjeta-ciudadana-demo` y debe permanecer privado. No reutilizar ni modificar repositorios o proyectos de BRIDGE FIELD LAB o de la aplicación Tarjeta Ciudadana.
+GitHub Pages y los runners estándar de Actions para repositorios públicos permiten esta solución sin contratar alojamiento adicional. El workflow utiliza Ubuntu estándar, no instala dependencias, no genera cachés y conserva su único artefacto durante un día. El portal ocupa aproximadamente 65,13 MiB, dentro del límite de 1 GiB de Pages. El tráfico está sujeto al límite flexible de 100 GB al mes. No se configura pago por exceso ni proveedores alternativos.
 
-## Railway Websites: opción prevista
+Fuentes oficiales: [disponibilidad de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [facturación de Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-Condiciones consultadas el 14 de diciembre de 2026:
+## Primera publicación
 
-- Los sitios estáticos se sirven desde CDN, sin contenedores de ejecución; el tráfico y las solicitudes estáticas son gratuitos según la documentación oficial.
-- Límite por archivo: 25 MiB. Límite de una publicación sin comprimir: 1 GiB. Los archivos preparados cumplen ambos límites.
-- No se necesita servidor, base de datos, volumen, bucket ni servicio dinámico.
-- El plan Free tiene límites de proyectos y servicios. La sesión local disponible no autorizó la consulta de la cuenta; no se ha confirmado su plan ni la capacidad de crear otro proyecto independiente.
-- No se han contratado servicios ni cambiado planes. No crear un servicio de contenedor como alternativa automática.
+1. Revisar la selección de `public/` y todo el historial antes de autorizar la visibilidad pública. No incluir informes de revisión, evidencias, configuraciones de la aplicación, credenciales, datos privados ni el ZIP de trabajo. Los documentos de mantenimiento de la raíz y el historial también se verán en GitHub si el repositorio se hace público.
+2. Obtener autorización explícita para cambiar la visibilidad. En **Settings → General → Danger Zone → Change repository visibility**, seleccionar público exclusivamente para este repositorio. No tocar el repositorio de la aplicación.
+3. En **Settings → Pages → Build and deployment → Source**, elegir **GitHub Actions**. Confirmar que no hay dominio personalizado ni publicación desde la raíz de una rama. Mantener HTTPS obligatorio cuando esté disponible.
+4. En **Actions → Publicar portal en GitHub Pages → Run workflow**, seleccionar `main` y marcar la confirmación institucional. Un push por sí solo no publica nada. No ejecutar desde una rama distinta: el job la rechaza.
+5. Esperar al resultado verde y abrir la URL devuelta por el paso de despliegue. El artefacto contiene exclusivamente `public/`, verificado contra una lista y SHA-256 antes de empaquetar. Ningún README, informe, script o configuración de mantenimiento entra en la web.
+6. Registrar la URL y el commit reales. La dirección prevista, todavía no publicada, es `https://izer-net.github.io/tarjeta-ciudadana-demo/`; comprobar el valor devuelto por Pages, posibles redirecciones y el acceso anónimo antes de distribuirlo.
+7. Solo con la URL real comprobada, generar el QR PNG/SVG y la ficha PDF de una página, comprobar que el QR decodifica esa dirección y probarlo desde un móvil.
 
-Fuentes oficiales:
+No hay despliegue automático al subir cambios, programaciones, despliegues de pull requests, secretos propios ni autenticación municipal. Las acciones oficiales se fijan por SHA. `configure-pages` no habilita Pages automáticamente. La confirmación del formulario recuerda la revisión editorial; no sustituye la autorización institucional.
 
-- [Railway Websites y sus límites](https://docs.railway.com/websites).
-- [Railway Free](https://docs.railway.com/pricing/free-plan).
-- [Detección de archivos estáticos por Railpack](https://railpack.com/languages/staticfile).
+## Comprobar la publicación
 
-### Solo después de la confirmación institucional
+- HTTPS válido, sin sesión de GitHub, portada y 404 también en una ruta inexistente anidada.
+- Reproducción remota de los tres vídeos, saltos de capítulos, subtítulos y ajuste de tamaño; variantes con textos descargables.
+- MP4 con tipo `video/mp4` y solicitudes por rango; SRT/VTT y PDF accesibles.
+- Ningún MP4 se solicita al abrir el portal ni al cambiar el selector sin reproducir.
+- Ventana de guion sincronizado, vista ampliada y salida táctil.
+- Escritorio y móvil, anchura de 320 px y orientaciones; complementar con un iPhone físico.
+- Todos los enlaces, miniaturas, capturas y documentos; sin solicitudes a sistemas municipales ni terceros por parte del portal.
+- Comprobar que `/README.md`, `/DESPLIEGUE.md`, `/SHA256_PUBLICACION.txt`, `/.github/workflows/pages.yml` y `/evidencias/` bajo la base del portal devuelven 404. Esto excluye el sitio web; en un repositorio público los archivos versionados de mantenimiento sí se consultan en GitHub.
+- Probar desde una red externa antes de entregar el enlace y QR. Los registros internos de comprobación se guardan fuera del contenido distribuido.
 
-1. Conectar Railway mediante una sesión autorizada y verificar el plan y los límites del espacio de trabajo. Si exige pagar para mantener un proyecto independiente, detenerse y plantear una alternativa estática.
-2. Autorizar a la integración de GitHub únicamente el repositorio privado `izer-net/tarjeta-ciudadana-demo`.
-3. Crear un proyecto independiente `tarjeta-ciudadana-demo`. Elegir **Website**, nunca un servicio persistente de contenedor.
-4. Seleccionar el repositorio y la revisión aprobada. Configurar **Website type: Static site**, **Output directory: public**, sin comando de inicio. El `Staticfile` identifica esa misma raíz. No añadir Dockerfile, servidor web, variables del producto ni dependencias de ejecución.
-5. Antes de activar la publicación, comprobar que el resumen muestra alojamiento estático y cero contenedores. Si esa opción no aparece en la cuenta, no desplegar en otro tipo de servicio.
-6. Desplegar la revisión autorizada. Registrar el proyecto, servicio, revisión y URL reales. Comprobar el tipo estático y que solo `public/` resulta accesible; ni README ni inventarios de mantenimiento deben quedar en la raíz web.
+## Actualización sencilla
 
-No se incluye un script de despliegue automático para evitar que una ejecución de revisión haga público el portal.
+1. Trabajar solo en este repositorio. Sustituir los recursos públicos aprobados, conservando nombres si es posible.
+2. Si se añade o elimina un recurso, revisar y modificar de forma explícita su entrada en `SHA256_PUBLICACION.txt`. La herramienta nunca incorpora automáticamente archivos nuevos.
+3. Desde la raíz, ejecutar:
 
-### Verificación remota tras el despliegue
+   ```powershell
+   python tools/verificar_publicacion.py --inventario
+   python tools/verificar_publicacion.py
+   ```
 
-- HTTPS válido, sin contenido mixto, portada y página 404 correctas.
-- Reproducción de las tres duraciones desde una conexión externa; probar especialmente el vídeo integral y los saltos de capítulo.
-- Respuestas de vídeo con tipo `video/mp4`, cabeceras de caché y soporte de solicitudes por rango; SRT/VTT y PDF descargables.
-- Ningún MP4 solicitado al abrir la portada ni al cambiar el selector sin reproducir.
-- Subtítulos, ajuste de texto, pantalla completa o vista ampliada con subtítulos, salida táctil y orientación horizontal/vertical.
-- Safari en un iPhone real y Edge/Chromium en los equipos de uso. La emulación no verifica las políticas del dispositivo físico.
-- Enlaces, imágenes, guiones y PDF. Ausencia de peticiones a sistemas municipales, analítica o recursos remotos de terceros.
-- Comprobación desde fuera de la red habitual y del portátil de desarrollo. Registrar tiempos y volumen de carga inicial.
+4. Revisar los cambios, probar vídeos, capítulos, subtítulos, descargas y móvil. No incluir archivos de sesiones, credenciales ni documentos internos. Confirmar la autorización de los contenidos nuevos.
+5. Hacer commit y push a `main`. Abrir **Actions → Publicar portal en GitHub Pages → Run workflow**, seleccionar `main` y confirmar la autorización. Comprobar el resultado y la web.
+6. Para volver a una versión anterior, revertir el cambio en Git, verificar y publicar manualmente de nuevo. No forzar ni borrar el historial ni alterar la demostración local.
 
-Con la URL definitiva verificada, generar QR SVG y PNG de alta resolución y una tarjeta PDF de una página. No crear QR con una dirección supuesta o provisional.
+## Retirada sencilla
 
-## Alternativa: GitHub Pages
+1. En **Actions → Publicar portal en GitHub Pages → … → Disable workflow**, deshabilitar futuras publicaciones. Cancelar una ejecución pendiente antes de continuar.
+2. En **Settings → Pages**, junto a la dirección publicada, abrir **… → Unpublish site**. La retirada conserva el repositorio y su configuración. Para retirar también la configuración se puede eliminar el sitio Pages, sin borrar el repositorio.
+3. Comprobar sin sesión y desde otra red que la URL ya no sirve el portal. Considerar el tiempo de caché.
+4. Retirar los enlaces y QR de los canales propios. Las copias ya descargadas y los forks públicos no desaparecen al retirar Pages.
+5. Si se quiere ocultar también el repositorio, tratarlo expresamente como una decisión adicional; retirar la web no cambia su visibilidad. No borrar los originales ni el entorno local.
 
-Solo se valorará si Railway Websites no puede utilizarse con las condiciones autorizadas. GitHub Pages desde un repositorio privado requiere GitHub Pro, Team o Enterprise; GitHub Free lo ofrece para repositorios públicos. No hacer público el repositorio ni contratar un plan para habilitarlo sin autorización.
-
-Si el plan existente permite Pages privado, preparar una publicación manual del directorio `public/` mediante GitHub Actions y mantenerla deshabilitada hasta la confirmación. Revisar antes sus cuotas y posibles costes. No hay un workflow activo en este repositorio.
-
-Referencias: [disponibilidad de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) y [archivos grandes en GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
-
-## Actualizar el portal
-
-1. Conservar la revisión publicada y trabajar en una rama del repositorio independiente.
-2. Sustituir solo recursos públicos aprobados. No copiar una carpeta completa de trabajo. Comprobar tiempos, nombres, enlaces y que cada archivo sigue por debajo de 25 MiB.
-3. Regenerar inventario y SHA-256; revisar archivos y todo el historial que se vaya a subir. No incorporar el ZIP original, sesiones, credenciales ni documentos internos.
-4. Probar localmente la carga diferida, los tres vídeos, los textos y la vista móvil. Revisar con los titulares cualquier cambio de contenido o identidad institucional.
-5. Tras aprobar el cambio, publicar la revisión concreta y verificarla remotamente. Si el autodespliegue está habilitado, un push puede publicar: desactivarlo antes de preparar cambios todavía no autorizados.
-6. Si hay un error, volver a la revisión aprobada mediante el historial de despliegues y comprobar la URL. No modificar la demostración local para corregir el portal.
-
-## Retirar la publicación
-
-Identificar exclusivamente el proyecto y Website registrados para este portal. Desactivar su publicación o retirar ese Website y sus dominios, sin tocar otros servicios. Confirmar desde una conexión externa que la URL ya no entrega los materiales y revisar la invalidación de caché de CDN. Deshabilitar también los autodespliegues para evitar una republicación por push.
-
-Conservar el repositorio privado y los originales locales si solo se pretende retirar la web. Revisar por separado los enlaces y QR ya distribuidos: las copias descargadas por terceros no se retiran al desactivar el sitio.
+[Procedimiento oficial de retirada](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site).

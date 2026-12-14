@@ -2,58 +2,47 @@
 
 Portal estático de la prueba de concepto desarrollada en colaboración entre la Universidad Francisco de Vitoria y el Ayuntamiento de San Esteban de Gormaz. Presenta grabaciones reales con datos e ilustraciones ficticios. No representa incidencias reales ni acredita una validación en producción.
 
-**Estado: repositorio privado; publicación pública pendiente de confirmación institucional expresa.** No hay despliegue, dominio público ni conexión con el sistema municipal. No conectar el repositorio a un alojamiento con despliegue automático antes de esa confirmación.
+La autorización institucional de los contenidos y logos está confirmada. La cuenta utiliza GitHub Free: Pages requiere un repositorio público. **El repositorio permanece privado y Pages desactivado hasta autorizar expresamente el cambio de visibilidad.**
 
-## Qué incluye
+## Contenidos conservados
 
-- Portada responsive, con identidad visual reutilizada de los materiales institucionales existentes.
 - Tres vídeos: presentación breve (74 s), ciclo de una incidencia (2:57) y escenario integral de siete avisos (7:30).
-- Selector, subtítulos explicativos integrados en JavaScript, capítulos, tamaño de texto y vista ampliada.
-- Versiones MP4 limpias y con textos, subtítulos SRT/VTT y guiones PDF/HTML.
-- Ventana complementaria de guion sincronizado y modo exposición.
-- Seis capturas representativas, ficha divulgativa de una página y descripción del proyecto.
+- Seis MP4: versiones limpias y con textos; seis archivos SRT/VTT, capítulos y guiones PDF/HTML.
+- Reproductor con subtítulos ajustables, capítulos, vista ampliada y ventana de guion sincronizado.
+- Seis capturas representativas, ficha divulgativa y descripción del proyecto.
+- Diseño y escudo institucional reutilizados, sin rehacer la identidad visual.
 
-Sin backend, dependencias de ejecución, bibliotecas remotas, publicidad, analítica ni cookies de seguimiento. Los vídeos no se solicitan al entrar ni al cambiar el selector: se cargan al reproducir o seleccionar un capítulo. Los MP4 con textos solo se descargan a petición.
+Sin backend, bibliotecas remotas, publicidad, analítica ni cookies de seguimiento. Los vídeos se cargan al reproducir o elegir un capítulo. Los MP4 con textos solo se descargan a petición. No hay conexiones con la aplicación municipal. El alojamiento GitHub puede registrar datos técnicos de acceso conforme a su política de privacidad.
 
 ## Estructura
 
-- `public/`: único directorio que debe servirse en Internet.
-- `public/index.html`: portada y reproductor.
-- `public/assets/`: estilos, lógica del portal, línea temporal pública y miniaturas ligeras.
-- `public/respaldo/`: archivos audiovisuales y capturas públicas seleccionadas.
-- `public/_headers`: cabeceras estáticas para Railway Websites.
-- `Staticfile`: raíz pública `public`, sin fallback de rutas inexistentes.
-- `INVENTARIO_PUBLICACION.csv` y `SHA256_PUBLICACION.txt`: tamaño y huella de cada recurso del sitio.
-- `DESPLIEGUE.md`: publicación, costes, comprobaciones y retirada.
+- `public/`: único contenido del artefacto de Pages; 50 recursos, aproximadamente 65,13 MiB.
+- `.github/workflows/pages.yml`: publicación exclusivamente manual desde `main`.
+- `tools/verificar_publicacion.py`: selección explícita, huellas, rutas y enlaces; sin dependencias externas.
+- `INVENTARIO_PUBLICACION.csv` y `SHA256_PUBLICACION.txt`: lista de recursos aprobados.
+- [DESPLIEGUE.md](DESPLIEGUE.md): activación, comprobaciones, actualización y retirada.
 
-## Vista previa local
+El workflow y los documentos de mantenimiento quedan fuera del sitio web. Si se autoriza hacer público el repositorio, también será consultable su historial; la exclusión del artefacto web no oculta los archivos de Git.
 
-Desde la raíz del repositorio, con Python ya instalado:
+## Revisar sin publicar
+
+Con Python 3.12 o posterior, desde la raíz:
 
 ```powershell
+python tools/verificar_publicacion.py
 python -m http.server 18764 --bind 127.0.0.1 --directory public
 ```
 
-Abrir `http://127.0.0.1:18764/`. Detener con Ctrl+C. Este servidor es solo para revisión local. El alojamiento definitivo debe servir archivos estáticos desde su CDN, sin ese proceso.
+Abrir `http://127.0.0.1:18764/`; detener con Ctrl+C. También se puede abrir `public/index.html` directamente. La página 404 utiliza expresamente la base `/tarjeta-ciudadana-demo/` del alojamiento definitivo. La revisión de rutas para Pages debe hacerse montando esa base; el servidor básico anterior sirve para revisar contenido y diseño.
 
-También se puede abrir `public/index.html` desde el disco para revisar el diseño. Para comprobar reproducción, descargas y ventanas complementarias con el mismo origen, preferir la vista HTTP local.
+## Conservación y alcance
 
-## Origen y conservación
+Se reutilizó una selección verificada de los materiales audiovisuales existentes. No se publica el ZIP completo ni se copia la carpeta de la demostración. La aplicación, sus mecanismos de acceso, datos y entregables originales permanecen separados.
 
-Se utilizó exclusivamente una lista permitida de recursos de `MATERIAL_PRENSA_PARA_COMPARTIR.zip`, verificando sus SHA-256. No se publica el ZIP completo ni se copia la carpeta de la demostración. La aplicación, sus mecanismos de acceso, sus datos y sus entregables originales permanecen separados.
+Los cuatro MP4 de las dos primeras duraciones son idénticos al paquete de origen. Las dos versiones del vídeo integral se prepararon anteriormente para web en H.264 High, 1920×1080, 30 fps, sin audio y comienzo rápido, manteniendo tiempos y acciones. En esta adaptación a Pages no se ha recodificado ningún vídeo ni modificado el contenido divulgativo.
 
-Los cuatro MP4 de las dos primeras duraciones son idénticos a los del paquete auditado. Las dos versiones del vídeo integral se han comprimido de nuevo únicamente para la web: H.264 High, 1920×1080, 30 fps, sin audio, CRF 25, preset slow y comienzo rápido. Ocupan aproximadamente 13,26 MiB y 12,77 MiB, por debajo del límite estático de Railway de 25 MiB por archivo. No cambian tiempos, acciones ni subtítulos. Los maestros originales se conservan fuera de este repositorio.
+El portal conserva la política de contenido en etiquetas HTML: recursos del mismo origen y `connect-src 'none'`. Pages no interpreta archivos `_headers`; se ha retirado esa configuración del proveedor anterior. No se precisan servidor, contenedores, variables de entorno ni dependencias de la aplicación.
 
-Las miniaturas se derivan de las imágenes públicas existentes. El escudo conserva su proporción; no se ha creado ni sustituido identidad institucional. Los HTML y PDF de los guiones se han adaptado al contexto del portal. Este repositorio no concede una licencia nueva sobre los materiales: su difusión requiere la autorización de sus titulares.
+Las pruebas locales no acreditan HTTPS ni reproducción remota. Esas comprobaciones y la generación del QR definitivo y su ficha PDF se completarán tras publicar una revisión autorizada. La emulación móvil no sustituye Safari en un iPhone físico.
 
-## Pruebas y alcance
-
-La revisión del portal comprende navegación, reproducción de las tres duraciones, subtítulos y capítulos, PDF, enlaces locales, vista ampliada, acceso táctil y ausencia de cargas automáticas de vídeo. Las pruebas de emulación móvil y de motor WebKit no sustituyen una prueba en un iPhone físico con Safari. HTTPS, reproducción remota y conexión externa se verificarán después de autorizar y realizar el despliegue.
-
-El inventario permite revisar los recursos exactos antes de publicar. No incluir archivos ajenos a esa selección ni configurar variables de entorno de la aplicación municipal.
-
-## Alojamiento previsto
-
-Railway Websites, tipo **Static site**, raíz de salida **public**, sin comando de inicio y con cero contenedores de ejecución. La documentación actual declara gratuitos los sitios estáticos y su tráfico. La disponibilidad, el plan y los límites del espacio de trabajo concreto deben confirmarse con una sesión autorizada antes de desplegar; no se contratará ni ampliará un plan sin autorización.
-
-No se han creado proyectos Railway ni modificado proyectos existentes. Las instrucciones detalladas y la alternativa GitHub Pages están en [DESPLIEGUE.md](DESPLIEGUE.md).
+Este repositorio no concede una licencia nueva sobre los materiales institucionales.

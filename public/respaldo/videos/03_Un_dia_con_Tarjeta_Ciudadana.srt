@@ -1,0 +1,208 @@
+﻿1
+00:00:00,000 --> 00:00:07,000
+Tarjeta Ciudadana: una prueba de concepto
+de colaboración municipal.
+
+2
+00:00:08,000 --> 00:00:14,000
+UFV y Ayuntamiento de San Esteban de
+Gormaz. Escenario ficticio.
+
+3
+00:00:16,000 --> 00:00:23,000
+La ciudadanía comunica avisos; el
+Ayuntamiento los organiza.
+
+4
+00:00:24,000 --> 00:00:29,800
+Todos los casos e imágenes son de
+demostración.
+
+5
+00:00:35,645 --> 00:00:40,645
+El tipo de aviso ayuda a organizar la
+información desde su registro.
+
+6
+00:00:42,914 --> 00:00:47,914
+La dirección es una referencia escrita y
+expresamente ficticia.
+
+7
+00:00:48,542 --> 00:00:53,171
+La ilustración está identificada como
+material de prueba.
+
+8
+00:00:53,271 --> 00:00:57,271
+Se revisa la información antes de enviar
+el aviso.
+
+9
+00:00:58,144 --> 00:01:02,144
+La confirmación indica que el aviso está
+registrado.
+
+10
+00:01:02,793 --> 00:01:08,793
+La persona puede consultar su propio aviso
+y su estado.
+
+11
+00:01:27,961 --> 00:01:34,961
+El mismo aviso aparece en la perspectiva
+municipal.
+
+12
+00:01:48,562 --> 00:01:53,562
+El tipo de aviso ayuda a organizar la
+información desde su registro.
+
+13
+00:01:54,612 --> 00:01:58,828
+La dirección es una referencia escrita y
+expresamente ficticia.
+
+14
+00:01:58,928 --> 00:02:02,442
+La ilustración está identificada como
+material de prueba.
+
+15
+00:02:02,542 --> 00:02:06,235
+Se revisa la información antes de enviar
+el aviso.
+
+16
+00:02:06,335 --> 00:02:09,821
+La confirmación indica que el aviso está
+registrado.
+
+17
+00:02:09,921 --> 00:02:15,921
+La persona puede consultar su propio aviso
+y su estado.
+
+18
+00:02:30,577 --> 00:02:35,577
+El tipo de aviso ayuda a organizar la
+información desde su registro.
+
+19
+00:02:36,563 --> 00:02:39,978
+La dirección es una referencia escrita y
+expresamente ficticia.
+
+20
+00:02:40,178 --> 00:02:43,893
+Se revisa la información antes de enviar
+el aviso.
+
+21
+00:02:43,993 --> 00:02:47,484
+La confirmación indica que el aviso está
+registrado.
+
+22
+00:02:47,584 --> 00:02:53,584
+La persona puede consultar su propio aviso
+y su estado.
+
+23
+00:03:06,000 --> 00:03:14,000
+La bandeja reúne avisos de distintas
+categorías y estados.
+
+24
+00:03:16,206 --> 00:03:23,206
+La búsqueda permite localizar un aviso por
+su referencia o dirección.
+
+25
+00:03:27,663 --> 00:03:35,663
+El filtro de estado muestra los avisos que
+siguen como Nueva.
+
+26
+00:03:39,668 --> 00:03:47,668
+El filtro de tipología centra la vista en
+limpieza y residuos.
+
+27
+00:03:53,109 --> 00:04:01,109
+El detalle permite revisar dirección,
+imagen e historial.
+
+28
+00:04:07,633 --> 00:04:16,633
+El caso rechazado es un duplicado
+ficticio. No supone una sanción.
+
+29
+00:04:34,381 --> 00:04:40,381
+La revisión queda registrada en el
+historial del aviso.
+
+30
+00:04:43,732 --> 00:04:49,732
+El responsable se anota como texto, sin
+enviar órdenes a equipos.
+
+31
+00:04:54,985 --> 00:05:00,985
+El aviso pasa a En curso con una nota de
+seguimiento ficticia.
+
+32
+00:05:08,933 --> 00:05:14,933
+Se registra un cierre ficticio. No se ha
+reparado una instalación.
+
+33
+00:05:40,702 --> 00:05:46,702
+Mientras tanto, otro aviso permanece en
+seguimiento.
+
+34
+00:05:48,599 --> 00:05:56,162
+La asignación y el estado son datos
+distintos.
+
+35
+00:05:56,212 --> 00:05:59,800
+El historial conserva cada cambio.
+
+36
+00:06:03,866 --> 00:06:11,866
+Actualizar y reabrir el detalle permite
+consultar su estado.
+
+37
+00:06:17,060 --> 00:06:27,800
+La misma referencia muestra Resuelta y su
+historial de cambios.
+
+38
+00:06:30,982 --> 00:06:43,700
+La identidad B consulta únicamente sus dos
+avisos.
+
+39
+00:06:47,106 --> 00:06:59,700
+La identidad C tiene sus propios casos en
+tres estados diferentes.
+
+40
+00:07:01,000 --> 00:07:09,000
+El Ayuntamiento conserva una visión
+conjunta de los siete casos.
+
+41
+00:07:11,000 --> 00:07:18,000
+Comunicación ciudadana, organización
+municipal y trazabilidad.
+
+42
+00:07:20,000 --> 00:07:30,000
+Investigación y transferencia tecnológica
+al servicio del territorio.

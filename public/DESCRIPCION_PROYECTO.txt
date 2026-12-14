@@ -1,0 +1,10 @@
+Tarjeta Ciudadana es una prueba de concepto desarrollada en el marco de la colaboración entre la Universidad Francisco de Vitoria y el Ayuntamiento de San Esteban de Gormaz. Explora un circuito para comunicar incidencias municipales, organizar su seguimiento y consultar su evolución. La persona selecciona una categoría, escribe una dirección y puede adjuntar una imagen. El personal municipal recibe el aviso, consulta sus datos, anota un responsable y registra cambios de estado con un historial. La ciudadanía puede consultar después sus propios avisos. Los materiales de 2026 muestran este funcionamiento en un entorno local con datos e ilustraciones ficticios. La demostración incluye diferentes categorías, varios estados y tres identidades invitadas. Se presenta como un prototipo funcional, sin atribuir incidencias reales al municipio ni acreditar una implantación o una actuación física.
+
+Tarjeta Ciudadana en un minuto (1:14)
+Una presentación ágil del circuito: comunicar un aviso, gestionarlo y consultar su evolución. Para prensa y presentaciones con poco tiempo.
+
+Del aviso a la resolución (2:57)
+El recorrido completo de una incidencia de alumbrado, con pausas para explicar el registro, la gestión municipal y el historial ciudadano.
+
+Un día con Tarjeta Ciudadana (7:30)
+Siete avisos ficticios, tres identidades invitadas y cinco estados. Una visión conjunta de la comunicación ciudadana y la organización municipal.
